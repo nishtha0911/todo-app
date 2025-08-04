@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #153677, #4e085f);
+    padding: 10px;
+}
+
+.todo-app {
+    width: 100%;
+    max-width: 540px;
+    margin: 100px auto 20px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 40px 30px 70px;
+}
+
+
+/* Together (width: 100% + max-width: 540px)
+This combo is commonly used for responsive design:
+On small screens: uses full available width (100%).
+On big screens: stops at 540px to avoid becoming too wide. */
+
+.todo-app h2 {
+    color: #002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.todo-app h2 img {
+    width: 30px;
+    margin-left: 10px;
+}
+
+.row {
+    display: flex;
+    /*as this row contains two elements -input and button*/
+    justify-content: space-between;
+    /*to space out the elements*/
+    align-items: center;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    /*text h vo thoda bich m aajaye*/
+    margin-bottom: 25px;
+    gap: 8px;
+    /*extra*/
+}
+
+input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+    margin: 10px 0;
+    outline: none;
+    font-weight: 500;
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 16px 50px;
+    background: #ff5945;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+ul li {
+    list-style: none;
+    font-size: 17px;
+    padding: 12px 8px 12px 50px;
+    user-select: none;
+    /*to prevent text selection*/
+    cursor: pointer;
+    position: relative;
+    /*to position the before element*/
+    /*extra*/
+    margin-bottom: 8px;
+    border-radius: 10px;
+}
+
+ul li::before {
+    content: ' ';
+    position: absolute;
+    height: 28px;
+    width: 29px;
+    border-radius: 50%;
+    background-image: url('/images/unchecked.png');
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 8px;
+}
+
+ul li.checked {
+    color: #555;
+    text-decoration: line-through;
+}
+
+ul li.checked::before {
+    background-image: url('/images/checked.png');
+}
+
+ul li span {
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    color: gray;
+    border-radius: 50%;
+    /* cursor: pointer; */
+}
+
+ul li span:hover {
+    background: #ff5945;
+}
+
+.edit-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 0;
+    /* REMOVE padding */
+    margin: 0;
+    /* REMOVE margin */
+    width: 100%;
+    /* optional: makes it fill the li width */
+}
+
+select {
+    border: none;
+    outline: none;
+    padding: 8px 10px;
+    font-weight: 500;
+    background: white;
+    border-radius: 20px;
+}
+
+
+/* Priority styles */
+
+.priority-high {
+    background-color: #ffd6d6;
+    border-left: 5px solid red;
+}
+
+.priority-medium {
+    background-color: #fff4d6;
+    border-left: 5px solid orange;
+}
+
+.priority-low {
+    background-color: #dbffd6;
+    border-left: 5px solid green;
+}
+
+.task-counter {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #002765;
+}
